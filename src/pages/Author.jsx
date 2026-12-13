@@ -13,12 +13,12 @@ const Author = () => {
   const [copied, setCopied] = useState(false);
   const [isFollowing, setIsFollowing] = useState(false);
 
-  // Get author information from the API
+  
   useEffect(() => {
     const getAuthorData = async () => {
       setLoading(true);
 
-      // Check if this author is already followed
+      
       setIsFollowing(
         localStorage.getItem(`following-${authorId}`) === "true"
       );
@@ -39,7 +39,7 @@ const Author = () => {
     getAuthorData();
   }, [authorId]);
 
-  // Copy wallet address
+ 
   const copyAddress = async () => {
     if (authorData?.address) {
       try {
@@ -52,7 +52,7 @@ const Author = () => {
     }
   };
 
-  // Follow or unfollow author
+  
   const handleFollow = () => {
     const newFollowStatus = !isFollowing;
 
