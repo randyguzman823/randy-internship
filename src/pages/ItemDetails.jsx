@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import axios from "axios";
 import EthImage from "../images/ethereum.svg";
+import Skeleton from "../components/UI/Skeleton";
 
 const ItemDetails = () => {
   const { nftId } = useParams();
@@ -10,7 +11,6 @@ const ItemDetails = () => {
   const [item, setItem] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  
   useEffect(() => {
     window.scrollTo(0, 0);
 
@@ -19,12 +19,10 @@ const ItemDetails = () => {
 
       try {
         const response = await axios.get(
-  `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=${nftId}`
-);
+          `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=${nftId}`
+        );
 
-console.log("NFT API DATA:", response.data);
-
-setItem(response.data);
+        setItem(response.data);
       } catch (error) {
         console.error("Error fetching NFT details:", error);
       } finally {
@@ -36,7 +34,81 @@ setItem(response.data);
   }, [nftId]);
 
   if (loading) {
-    return <div className="text-center">Loading NFT details...</div>;
+    return (
+      <div id="wrapper">
+        <div className="no-bottom no-top" id="content">
+          <div id="top"></div>
+
+          <section aria-label="section" className="mt90 sm-mt-0">
+            <div className="container">
+              <div className="row">
+                {/* NFT image skeleton */}
+                <div className="col-md-6 text-center">
+                  <Skeleton width="100%" height="450px" />
+                </div>
+
+                {/* NFT information skeleton */}
+                <div className="col-md-6">
+                  <div className="item_info">
+                    <Skeleton width="75%" height="35px" />
+
+                    <div className="item_info_counts">
+                      <Skeleton width="70px" height="20px" />
+                      <Skeleton width="70px" height="20px" />
+                    </div>
+
+                    <div className="mt-3 mb-4">
+                      <Skeleton width="100%" height="18px" />
+                      <Skeleton width="90%" height="18px" />
+                      <Skeleton width="80%" height="18px" />
+                    </div>
+
+                    {/* Owner skeleton */}
+                    <div className="d-flex flex-row">
+                      <div className="mr40">
+                        <h6>Owner</h6>
+                        <div className="item_author">
+                          <div className="author_list_pp">
+                            <Skeleton width="50px" height="50px" />
+                          </div>
+
+                          <div className="author_list_info">
+                            <Skeleton width="110px" height="18px" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Creator skeleton */}
+                    <div className="de_tab tab_simple">
+                      <div className="de_tab_content">
+                        <h6>Creator</h6>
+
+                        <div className="item_author">
+                          <div className="author_list_pp">
+                            <Skeleton width="50px" height="50px" />
+                          </div>
+
+                          <div className="author_list_info">
+                            <Skeleton width="110px" height="18px" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="spacer-40"></div>
+
+                      <h6>Price</h6>
+
+                      <Skeleton width="100px" height="30px" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    );
   }
 
   if (!item) {
@@ -148,4 +220,5 @@ setItem(response.data);
 };
 
 export default ItemDetails;
+
 
